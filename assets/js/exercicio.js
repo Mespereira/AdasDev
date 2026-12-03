@@ -387,47 +387,9 @@ function verificaVogal() {
     }
 }
 
-/* 15. Conversão de Temperatura
-   Solicite ao usuário uma temperatura e a unidade de medida
-   de origem (Celsius ou Fahrenheit).
+/* 15. Conversão de Temperatura*/
 
-   Caso seja Celsius, converta para Fahrenheit.
-   Caso seja Fahrenheit, converta para Celsius.
-   Caso contrário, informe que a unidade é inválida.
-
-   Fórmulas:
-   - Fahrenheit = (Celsius * 9 / 5) + 32
-   - Celsius = (Fahrenheit - 32) * 5 / 9
-
-   Exiba a temperatura convertida e sua unidade de medida. */
-
-/* 15.1. Conversão de Temperatura (E)
-   Solicite ao usuário uma temperatura, a unidade de medida
-   de origem e a unidade de medida de destino.
-
-   As unidades disponíveis são:
-   - C: Celsius;
-   - F: Fahrenheit;
-   - K: Kelvin.
-
-   Pesquise as fórmulas necessárias para realizar as conversões
-   entre as três unidades de medida.
-
-   Utilize o operador lógico E (&&) para verificar as
-   combinações entre as unidades de origem e destino
-   e realizar a conversão correspondente.
-
-   Caso as unidades de origem e destino sejam iguais,
-   mantenha o valor original da temperatura.
-
-   Caso alguma das unidades informadas seja inválida,
-   exiba uma mensagem de erro.
-
-   Exiba:
-   - A temperatura original e sua unidade de medida;
-   - A temperatura convertida e sua unidade de medida. */
-
-function conversaoTemperatura() {
+   function conversaoTemperatura() {
 
     let unidadeMedida = prompt("A unidade de medida é Celsius ou Fahrenheit?");
 
@@ -454,185 +416,350 @@ function conversaoTemperatura() {
 
 }
 
+/* 15.1. Conversão de Temperatura (E)*/
 
-/* 16. Divisibilidade
-   Solicite um número inteiro ao usuário.
-   Verifique se o número é divisível por 3 e por 5 ao mesmo
-   tempo.
-   Exiba uma mensagem informando o resultado. */
+function conversaoTemperaturaDois() {
 
+    let temperatura = parseFloat(prompt("Digite uma temperatura:"));
+    let unidadeMedida = prompt("A unidade de medida é C - Celsius ou F - Fahrenheit?");
 
-/* 17. Cálculo de IMC
-   Solicite o peso em quilogramas e a altura em metros
-   de uma pessoa.
+    let C = 0;
+    let F = 0;
+    let K = 0;
+    let temperaturaConvertida = 0;
+    let unidadeDestino = "";
 
-   Calcule o IMC utilizando a fórmula:
-   IMC = peso / (altura * altura)
+    if ((unidadeMedida === "C") || (unidadeMedida === "F")) {
+        unidadeDestino = prompt("A unidade de medida de destino é C - Celsius ou F - Fahrenheit ou K - Kelvin?");
+        if((unidadeMedida === "C") && (unidadeDestino === "C")){
+            temperaturaConvertida = temperatura;
+        }else if((unidadeMedida === "C") && (unidadeDestino === "F")){
+            temperaturaConvertida = (temperatura * 9 / 5) + 32;
+        }else if((unidadeMedida === "C") && (unidadeDestino === "K")){
+            temperaturaConvertida = temperatura + 273.15;
+        }else if((unidadeMedida === "F") && (unidadeDestino === "C")){
+            temperaturaConvertida = (temperatura - 32) * 5 / 9;
+        }else if((unidadeMedida === "F") && (unidadeDestino === "F")){
+            temperaturaConvertida = temperatura;
+        }else if((unidadeMedida === "F") && (unidadeDestino === "K")){
+            temperaturaConvertida = (temperatura - 32) * 5 / 9 + 273.15;
+        }else{
+            alert("Unidade de medida de destino inválida!!");
+        }
+     
+    }else{
+        alert("Unidade de medida inválida!!");
+    }
 
-   Classifique o resultado conforme os critérios abaixo:
-   - Abaixo de 18,5: Abaixo do peso;
-   - De 18,5 até abaixo de 25: Peso normal;
-   - De 25 até abaixo de 30: Sobrepeso;
-   - A partir de 30: Obesidade.
+    alert("Temperatura original: " + temperatura + " " + unidadeMedida
+    + "\nTemperatura convertida: " + temperaturaConvertida.toFixed(2) + " " + unidadeDestino);
 
-   Exiba o IMC calculado e sua classificação. */
-
-
-/* 18. Calculadora
-   Solicite dois números e uma operação matemática:
-   adição (+), subtração (-), multiplicação (*) ou divisão (/).
-
-   Realize o cálculo de acordo com a operação informada.
-
-   Caso a operação seja divisão e o segundo número seja zero,
-   informe que não é possível realizar a divisão.
-
-   Caso a operação seja inválida, exiba uma mensagem de erro.
-   Caso contrário, exiba o resultado do cálculo. */
-
-
-/* 19. Tipo de Triângulo
-   Solicite ao usuário o comprimento dos três lados
-   de um triângulo.
-
-   Classifique o triângulo conforme os seguintes critérios:
-   - Equilátero: possui três lados iguais;
-   - Isósceles: possui exatamente dois lados iguais;
-   - Escaleno: possui três lados diferentes.
-
-   Antes de classificar, verifique se os valores informados
-   podem formar um triângulo.
-
-   Para formar um triângulo, todos os lados devem ser positivos
-   e a soma de quaisquer dois lados deve ser maior que
-   o terceiro lado.
-
-   Exiba o tipo de triângulo ou informe que os valores
-   não formam um triângulo. */
+}
 
 
-/* 20. Reajuste Salarial
-   Uma empresa realizará um reajuste salarial de acordo
-   com o salário atual e o tempo de serviço do funcionário.
+/* 16. Divisibilidade*/
+/*para verificar se é divisivel é só verificar o resto da divisão, sempre utilizando o % antes do numero que quer saber que é divisivel */ 
 
-   Solicite o salário atual e o tempo de serviço em anos.
+function divisibilidade() {
+    let numero = parseInt(prompt("Digite um número inteiro:"));
 
-   Aplique as seguintes regras:
-   - Salário de até R$ 2.000,00 e pelo menos 5 anos de
-     serviço: aumento de 15%;
-   - Salário de até R$ 2.000,00 e menos de 5 anos de
-     serviço: aumento de 10%;
-   - Salário superior a R$ 2.000,00: aumento de 5%.
+    if (numero % 3 === 0 && numero % 5 === 0){
+        alert("Esse número é divisivel por 3 e 5!!")
+    }else{
+        alert("Esse número ão é divisivel por 3 e 5!!")
+    }
+}
 
-   Exiba o valor do aumento e o novo salário. */
+/* 17. Cálculo de IMC*/
 
+function calculoIMC(){
+    let peso = parseFloat(prompt("Digite o seu peso em quilogramas:"));
+    let altura = parseFloat(prompt("Digite a sua altura em metros:"));
+
+    let imc = peso / (altura * altura);
+
+    if(imc < 18.5){
+        alert("IMC calculado: " + imc.toFixed(2) + "\nClassificação: Abaixo do peso");
+    }else if((imc >= 18.5) && (imc <25)){
+        alert("IMC calculado: " + imc.toFixed(2) + "\nClassificação: Peso normal");
+    }else if((imc >= 25) && (imc <30)){
+        alert("IMC calculado: " + imc.toFixed(2) + "\nClassificação: Sobrepeso");
+    }else{
+        alert("IMC calculado: " + imc.toFixed(2) + "\nClassificação: Obesidade");
+    }
+}
+
+/* 18. Calculadora*/
+
+function calculadora(){
+    let numeroA = parseFloat(prompt("Digite o primeiro número:"));
+    let numeroB = parseFloat(prompt("Digite o segundo número:"));
+    let operacao = prompt("Digite a operação matemática: \nD - divisão\nS - soma \nSub - subtração \nM - multiplicação");
+    let divisao = 0;
+    let subtracao = 0;
+    let multiplicacao = 0;
+    let soma = 0;
+
+    if(operacao === "D"){
+        if(numeroB === 0 || numeroA === 0){
+            alert("Não é possível realizar a divisão por zero!");
+        }else{
+            divisao = numeroA / numeroB;
+            alert("O resultado da divisão é: " + divisao.toFixed(2));
+        }
+    }else if(operacao === "S"){
+        soma = numeroA + numeroB;
+        alert("O resultado da soma é: " + soma.toFixed(2));
+    }else if (operacao === "Sub"){
+        subtracao = numeroA - numeroB;
+        alert("O resultado da subtração é: " + subtracao.toFixed(2));
+    }else if (operacao === "M"){
+        multiplicacao = numeroA * numeroB;
+        alert("O resultado da multiplicação é: " + multiplicacao.toFixed(2));
+    }else{
+        alert("Operação inválida!");
+    }
+
+}
+/* 19. Tipo de Triângulo */
+
+function tipoTriangulo() {
+    let ladoA = parseFloat(prompt("Digite o comprimento do lado A:"));
+    let ladoB = parseFloat(prompt("Digite o comprimento do lado B:"));
+    let ladoC = parseFloat(prompt("Digite o comprimento do lado C:"));  
+
+    if(ladoA <= 0 || ladoB <= 0 || ladoC <= 0){
+        alert("Os valores informados não podem formar um triângulo!");
+    }else if(ladoA + ladoB > ladoC && ladoA + ladoC > ladoB && ladoB + ladoC > ladoA){
+        if(ladoA === ladoB && ladoB === ladoC){
+            alert("O triângulo é equilátero.");
+        }else if(ladoA === ladoB || ladoA === ladoC || ladoB === ladoC){
+            alert("O triângulo é isósceles.");
+        }else{
+            alert("O triângulo é escaleno.");
+        }
+    }else{
+        alert("Os valores informados não podem formar um triângulo!");
+    }
+}
+
+/* 20. Reajuste Salarial*/
+
+function reajusteSalarial() {
+    let salarioAtual = parseFloat(prompt("Digite o salário atual:"));
+    let tempoServico = parseInt(prompt("Digite o tempo de serviço em anos:"));
+    let aumento = 0;
+    let salarioNovo = 0;
+
+
+    if((salarioAtual <= 2000) && (tempoServico >= 5)){
+        aumento = salarioAtual * 0.15;
+    }else if((salarioAtual <= 2000) && (tempoServico < 5)){
+        aumento = salarioAtual * 0.10
+    }else if (salarioAtual > 2000){
+        aumento = salarioAtual * 0.05;
+    }
+
+    salarioNovo = salarioAtual + aumento;
+
+    alert("Salário atual: R$ " + salarioAtual.toFixed(2) +
+        "\nValor do aumento: R$ " + aumento.toFixed(2) +
+        "\nNovo salário: R$ " + salarioNovo.toFixed(2)
+    );
+
+}
 
 /* 21. Maior e Menor Número
-   Solicite três números ao usuário.
-   Identifique qual é o maior e qual é o menor número
-   entre os valores informados.
+ */
+function maiorMenorNumero(){
+    let numero1 = parseFloat(prompt("Digite o primeiro número:"));
+    let numero2 = parseFloat(prompt("Digite o segundo número:"));
+    let numero3 = parseFloat(prompt("Digite o terceiro número:"));
+    let maiorNumero = 0;
+    let menorNumero = 0;
 
-   Caso os três números sejam iguais, informe essa situação.
-   Caso contrário, exiba o maior e o menor número. */
+    if((numero1 === numero2) && (numero2 === numero3)){
+        alert("Os três números são iguais.");
+    }else{
+        if ((numero1 >= numero2) && (numero1 >= numero3)){
+            maiorNumero = numero1;
+        }else if ((numero2 >= numero1) && (numero2 >= numero3)){
+            maiorNumero = numero2;
+        }else{
+            maiorNumero = numero3;
+        }
 
+        if ((numero1 <= numero2) && (numero1 <= numero3)){
+            menorNumero = numero1;
+        }else if ((numero2 <= numero1) && (numero2 <= numero3)){
+            menorNumero = numero2;
+        }else{
+            menorNumero = numero3;
+        }
 
-/* 22. Consumo de Combustível
-   Solicite a distância percorrida em quilômetros,
-   a quantidade de combustível consumido em litros
-   e o preço do litro do combustível.
+        alert("O maior número é: " + maiorNumero + "\nO menor número é: " + menorNumero);
+    }
+}
 
-   Calcule o consumo médio do veículo em km/l
-   e o custo total da viagem.
+/* 22. Consumo de Combustível*/
 
-   Classifique o consumo:
-   - Abaixo de 8 km/l: Consumo elevado;
-   - De 8 até abaixo de 12 km/l: Consumo moderado;
-   - A partir de 12 km/l: Consumo econômico.
+function consumoCombustivel() {
+    let distancia = parseFloat(prompt("Digite a distância percorrida em quilômetros:"));
+    let combustivelConsumido = parseFloat(prompt("Digite a quantidade de combustível consumido em litros:"));
+    let precoLitro = parseFloat(prompt("Digite o preço do litro do combustível:"));
+    let consumoMedio = distancia / combustivelConsumido;
+    let custoTotal = combustivelConsumido * precoLitro;
+    let classificacao = "";
 
-   Exiba o consumo médio, sua classificação e o custo
-   total da viagem. */
+    if(consumoMedio < 8){
+        classificacao = "Consumo elevado";
+    }else if((consumoMedio >= 8) && (consumoMedio < 12)){
+        classificacao = "Consumo moderado";
+    }else{
+        classificacao = "Consumo econômico";
+    }
 
+    alert("Consumo médio: " + consumoMedio.toFixed(2) + " km/l" +
+        "\nClassificação: " + classificacao +
+        "\nCusto total da viagem: R$ " + custoTotal.toFixed(2)
+    );
+}
+/* 23. Ano Bissexto*/
 
-/* 23. Ano Bissexto
-   Solicite um ano ao usuário e verifique se ele é bissexto.
+function anoBissexto() {
+    let ano = parseInt(prompt("Digite um ano:"));
 
-   Um ano é considerado bissexto quando:
-   - É divisível por 400; OU
-   - É divisível por 4 e não é divisível por 100.
-
-   Exiba se o ano informado é bissexto ou não. */
-
-
-/* 24. Compra de Ingressos
-   Um cinema cobra R$ 40,00 pelo ingresso inteiro.
-
-   Possuem direito à meia-entrada, neste exercício:
-   - Pessoas com idade inferior a 18 anos;
-   - Pessoas com idade igual ou superior a 60 anos;
-   - Estudantes.
-
-   Solicite a idade do cliente, se ele é estudante
-   (sim ou não) e a quantidade de ingressos que deseja comprar.
-
-   Considere que todos os ingressos da compra possuem
-   a mesma modalidade.
-
-   Exiba o tipo de ingresso, o valor unitário e o valor
-   total da compra. */
-
-
-/* 25. Pagamento de Horas Extras
-   Solicite a quantidade de horas trabalhadas durante
-   uma semana, o valor da hora normal e pergunte se
-   as horas extras foram realizadas em um domingo
-   ou feriado (sim ou não).
-
-   Considere como horas extras todas as horas que
-   ultrapassarem 40 horas semanais.
-
-   As horas extras possuem os seguintes acréscimos:
-   - Dias normais: 50%;
-   - Domingos ou feriados: 100%.
-
-   Considere que todas as horas extras da semana
-   possuem o mesmo percentual de acréscimo.
-
-   Exiba o valor das horas normais, o valor das horas
-   extras e o valor total a receber. */
+    if((ano % 400 === 0 ) || (ano % 4 === 0) && (ano % 100 !== 0)){
+        alert("O ano " + ano + " é bissexto.");
+    }else{
+        alert("O ano " + ano + " não é bissexto.");
+    }
+}
 
 
-/* 26. Aprovação de Empréstimo
-   Solicite a idade do cliente, sua renda mensal,
-   o valor do empréstimo desejado e a quantidade
-   de parcelas.
+/* 24. Compra de Ingressos*/
 
-   Calcule o valor de cada parcela, desconsiderando juros.
+function compraIngressos() {
+    let idade = parseInt(prompt("Digite a idade do cliente:"));
+    let estudante = prompt("O cliente é estudante? (sim ou não):");
+    let quantidadeIngresso = parseInt(prompt("Digite a quantidade de ingressos que deseja comprar:"));
+    let valorUnitario = 0;
+    let tipoIngresso = "";
+    let valorTotal = 0;
 
-   O empréstimo será aprovado somente se:
-   - O cliente tiver entre 18 e 65 anos, incluindo os limites;
-   - Possuir renda mensal de pelo menos R$ 1.500,00;
-   - O valor da parcela não ultrapassar 30% da renda mensal.
+    if((idade < 18) || (idade >= 60) || (estudante === "sim")){
+        valorUnitario = 20.00;
+        tipoIngresso = "Meia Entrada";
+    }else{
+        valorUnitario = 40.00;
+        tipoIngresso = "Inteira";
+    }
 
-   Exiba o valor da parcela e informe se o empréstimo
-   foi aprovado ou recusado. */
+    valorTotal = valorUnitario * quantidadeIngresso;
+
+    alert("Tipo de ingresso: " + tipoIngresso +
+        "\nValor unitário: R$ " + valorUnitario.toFixed(2) +
+        "\nQuantidade de ingressos: " + quantidadeIngresso +
+        "\nValor total da compra: R$ " + valorTotal.toFixed(2)
+    )
+}
+/* 25. Pagamento de Horas Extras*/
+
+function pagamentoHorasExtras(){
+    let horasTrabalhadas = parseFloat(prompt("Digite a quantidade de horas trabalhadas durante a semana:"));
+    let valorHoraNormal = parseFloat(prompt("Digite o valor da hora normal:"));
+    let horasExtras = 0;
+    let valorHoraExtra = 0;
+    let valorTotal = 0;
+    let domingoOuFeriado = "";
+
+    if(horasTrabalhadas){
+        horasExtras = horasTrabalhadas - 40;
+        if(horasExtras > 0){
+            domingoOuFeriado = prompt("As horas extras foram realizadas em um domingo ou feriado? (sim ou não):");
+            if(domingoOuFeriado === "sim"){
+                valorHoraExtra = valorHoraNormal * 2;
+ ;           }else{
+                valorHoraExtra = valorHoraNormal * 1.5;
+            } 
+        }
+        valorTotal = (horasTrabalhadas * valorHoraNormal) + (horasExtras * valorHoraExtra);
+        alert("Valor das horas normais: R$ " + valorHoraNormal.toFixed(2) +
+            "\nValor das horas extras: R$ " + valorHoraExtra.toFixed(2) +
+            "\nValor total a receber: R$ " + valorTotal.toFixed(2)
+        )
+    }
+}
+
+/* 26. Aprovação de Empréstimo*/
+
+function aprovacaoEmprestimo() {
+    let idade = parseInt(prompt("Digite a idade do cliente:"));
+    let rendaMensal = parseFloat(prompt("Digite a renda mensal do cliente:"));
+    let valorEmprestimo = parseFloat(prompt("Digite o valor do empréstimo desejado:"));
+    let quantidadeParcelas = parseInt(prompt("Digite a quantidade de parcelas: "))
+    let valorParcela = valorEmprestimo / quantidadeParcelas;
+    let valorRendaLimite = rendaMensal * 0.30;
+
+    if((idade >= 18 && idade <= 65) && (rendaMensal >= 1500) && (valorParcela <= valorRendaLimite)){
+        alert("Valor da Parcela: R$ " + valorParcela.toFixed(2) +
+            "\nEmpréstimo aprovado!!"
+        )
+    }else{
+        if(idade < 18 || idade > 65){
+            alert("Idade do cliente não está dentro do limite de 18 a 65 anos.");
+            "\nEmpréstimo recusado!!"
+        }else if(rendaMensal < 1500){
+            alert("Renda mensal do cliente é inferior a R$ 1.500,00."+
+                "\nValor da Parcela: R$ " + valorParcela.toFixed(2) +
+                "\nEmpréstimo recusado!!"
+            );
+        }else{
+            alert("Valor da parcela ultrapassa 30% da renda mensal."+
+                "\nValor da Parcela: R$ " + valorParcela.toFixed(2) +
+                "\nEmpréstimo recusado!!"
+            );
+        }
+    }
 
 
-/* 27. Estacionamento
-   Um estacionamento possui os seguintes valores:
-   - Motocicleta: R$ 4,00 por hora;
-   - Carro: R$ 8,00 por hora;
-   - Caminhonete: R$ 12,00 por hora.
 
-   Solicite o tipo de veículo, a quantidade de horas
-   estacionado e se o cliente possui cartão fidelidade
-   (sim ou não).
+}
+/* 27. Estacionamento*/
 
-   Caso o cliente permaneça por pelo menos 5 horas
-   ou possua cartão fidelidade, conceda 10% de desconto.
+function estacionamento() {
+    let veiculo = prompt("Digite o tipo de veiculo \nM - Motocicleta \nC - Carro \nK - Caminhonete");
+    let horasEstacionamento = parseFloat(prompt("Digite a quantidade de horas estacionado:"));
+    let CartaoFidelidade = prompt("Você possui cartão fidelidade? (sim ou não):");
+    let valorHora = 0;
+    let valorOriginal = 0;
+    let desconto = 0;
+    let valorFinal = 0;
 
-   Exiba o valor original, o desconto e o valor final
-   a ser pago. */
+    if(veiculo === "M"){
+            valorHora = 4;
+        }else if(veiculo === "C"){
+            valorHora = 8;
+        }else if(veiculo === "K"){
+            valorHora = 12;
+        }else{
+            alert("Tipo de veículo inválido!");
+        }
 
+    if ((horasEstacionamento >= 5) || (CartaoFidelidade === "sim")) {
+        valorOriginal = valorHora * horasEstacionamento;
+        desconto = valorOriginal * 0.10;
+        valorFinal = valorOriginal - desconto;
+
+        alert("Valor original: R$ " + valorOriginal.toFixed(2) +
+                "\nDesconto: R$ " + desconto.toFixed(2) +
+                "\nValor final a pagar: R$ " + valorFinal.toFixed(2)
+            )
+    }else if(desconto === 0){
+        alert("\nValor final a pagar: R$ " + valorFinal.toFixed(2))
+    }
+
+}
 
 /* 28. Classificação de Triângulo por Ângulos
    Solicite ao usuário os três ângulos internos
@@ -649,6 +776,24 @@ function conversaoTemperatura() {
    Exiba a classificação ou informe que os ângulos
    não formam um triângulo válido. */
 
+function classificarTriangulo(){
+    let angulo1 = parseFloat(prompt("Digite o valor do primeiro ângulo:"));
+    let angulo2 = parseFloat(prompt("Digite o valor do segundo ângulo:"));
+    let angulo3 = parseFloat(prompt("Digite o valor do terceiro ângulo:")); 
+    let somaAngulos = angulo1 + angulo2 + angulo3;
+
+    if((angulo1 > 0) && (angulo2 > 0) && (angulo3 > 0) && (somaAngulos === 180)){
+        if((angulo1 === 90) || (angulo2 === 90) || (angulo3 === 90)){
+            alert("O triângulo é retângulo.");
+        } else if((angulo1 > 90) || (angulo2 > 90) || (angulo3 > 90)){
+            alert("O triângulo é obtusângulo.");
+        } else {
+            alert("O triângulo é acutângulo.");
+        }
+    } else {
+        alert("Os ângulos não formam um triângulo válido.");
+    }
+}
 
 /* 29. Sistema de Vendas (Desafio)
    Uma loja oferece diferentes condições de pagamento
@@ -680,3 +825,47 @@ function conversaoTemperatura() {
    - Valor do desconto ou acréscimo;
    - Valor final da compra. */
 
+function sistemaVendas() {
+    let nomeProduto = prompt("Digite o nome do produto:");
+    let valorUnitario = parseFloat(prompt("Digite o valor unitário do produto:"));
+    let quantidadeComprada = parseInt(prompt("Digite a quantidade comprada:"));
+    let formaPagamento = prompt("Digite a forma de pagamento: \nP - pix \nD - dinheiro \nC - cartão");
+    let possuiCartaoFidelidade = prompt("O cliente possui cartão fidelidade? (sim ou não):");
+    let valorOriginal = valorUnitario * quantidadeComprada;
+    let desconto = 0;
+    let valorFinal = 0;
+    let acrescimo = 0;
+
+    if((formaPagamento === "P" || formaPagamento === "D") && (valorUnitario * quantidadeComprada >= 500)){
+        desconto = valorOriginal * 0.15;
+        valorFinal = valorOriginal - desconto;
+    } else if(possuiCartaoFidelidade === "sim" && !(formaPagamento === "P" || formaPagamento === "D") && (valorUnitario * quantidadeComprada < 500)) {
+        desconto = valorOriginal * 0.10;
+        valorFinal = valorOriginal - desconto;
+    } else if(formaPagamento === "C" && !(formaPagamento === "P" || formaPagamento === "D") && (valorUnitario * quantidadeComprada < 500)) {
+        acrescimo = valorOriginal * 0.05;
+        valorFinal = valorOriginal + acrescimo;
+    } else {
+        valorFinal = valorOriginal;
+    }
+
+    if(acrescimo > 0){
+        alert("Nome do produto: " + nomeProduto +
+            "\nQuantidade comprada: " + quantidadeComprada +
+            "\nForma de pagamento: " + formaPagamento +
+            "\nValor original da compra: R$ " + valorOriginal.toFixed(2) +
+            "\nValor do desconto ou acréscimo: R$ " + acrescimo.toFixed(2) +
+            "\nValor final da compra: R$ " + valorFinal.toFixed(2)
+        );
+    }else{
+        alert("Nome do produto: " + nomeProduto +
+            "\nQuantidade comprada: " + quantidadeComprada +
+            "\nForma de pagamento: " + formaPagamento +
+            "\nValor original da compra: R$ " + valorOriginal.toFixed(2) +
+            "\nValor do desconto ou acréscimo: R$ " + desconto.toFixed(2) +
+            "\nValor final da compra: R$ " + valorFinal.toFixed(2)
+        );
+    }
+
+    
+}
